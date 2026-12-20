@@ -7,16 +7,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://fareez.dev/meeras/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fareez.dev/mcalc/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://fareez.dev/manasik/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
