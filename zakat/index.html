@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script async src="https://analytics.fareez.dev/script.js" data-website-id="95d7e13f-5749-4edc-a724-df39b41f5246"></script>
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"e88234e8e3197d5692d6c254d5befb5"})});</script>
+<title>Zakat Calculator with Live Gold &amp; Silver Nisab — Hisab al-Zakat</title>
+<meta name="description" content="Free Zakat calculator with live gold and silver prices. Check the Nisab threshold, add your cash, gold, investments and debts, and see the 2.5% Zakat due in 30 currencies as you type.">
+<link rel="canonical" href="https://fareez.dev/zakat/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fareez.dev/zakat/">
+<meta property="og:title" content="Zakat Calculator with Live Gold &amp; Silver Nisab">
+<meta property="og:description" content="Check the Nisab with live gold and silver prices and see the 2.5% Zakat due on your wealth, in 30 currencies.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f6f1e6;
+    --bg-warm: #ede4d1;
+    --paper: #fbf8f1;
+    --ink: #1a2e29;
+    --ink-soft: #4a5d56;
+    --ink-muted: #8a9690;
+    --emerald: #0f4c3a;
+    --emerald-deep: #093024;
+    --emerald-light: #1d6b52;
+    --gold: #b8924a;
+    --gold-soft: #d4b67c;
+    --gold-light: #ecdcb8;
+    --crimson: #8b2c2c;
+    --border: #d8cdb5;
+    --border-soft: #e5dbc4;
+    --shadow: 0 1px 0 rgba(15, 76, 58, 0.04), 0 8px 32px -12px rgba(15, 76, 58, 0.12);
+    --shadow-soft: 0 1px 0 rgba(15, 76, 58, 0.03), 0 2px 8px -2px rgba(15, 76, 58, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(184, 146, 74, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(15, 76, 58, 0.05), transparent 60%);
+  }
+
+  .pattern-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%230f4c3a' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40 Z'/%3E%3Cpath d='M40 20 L60 40 L40 60 L20 40 Z'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Top bar with currency */
+  .topbar {
+    background: var(--emerald-deep);
+    color: var(--paper);
+    padding: 16px 0;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+    z-index: 2;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .topbar-brand .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    color: var(--gold-soft);
+  }
+  .topbar-brand .divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(212, 182, 124, 0.3);
+  }
+  .topbar-brand .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .currency-picker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 8px 14px 8px 20px;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 182, 124, 0.25);
+  }
+  .currency-picker label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+  }
+  .currency-select {
+    background: transparent;
+    border: none;
+    padding: 6px 22px 6px 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--paper);
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23d4b67c' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+  }
+  .currency-select option {
+    background: var(--emerald-deep);
+    color: var(--paper);
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .topbar-donate-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--emerald-deep);
+    background: var(--gold);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .topbar-donate-btn:hover {
+    background: var(--gold-soft);
+  }
+  .topbar-donate-btn.is-active {
+    background: transparent;
+    color: var(--gold-soft);
+    border-color: rgba(212, 182, 124, 0.5);
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header.intro { text-align: center; margin-bottom: 40px; position: relative; }
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 16px 0 20px;
+    color: var(--gold);
+  }
+  .ornament::before, .ornament::after {
+    content: '';
+    flex: 0 0 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+  }
+  .ornament-symbol { font-size: 14px; letter-spacing: 0.4em; }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 500;
+    color: var(--emerald-deep);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  h1 em { font-style: italic; color: var(--gold); font-weight: 400; }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 42px; }
+    .container { padding: 32px 20px 60px; }
+    .topbar-inner { padding: 0 20px; }
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+  }
+  .card + .card { margin-top: 24px; }
+
+  .card-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--emerald-deep);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .card-description {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    line-height: 1.55;
+  }
+
+  .live-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, rgba(15, 76, 58, 0.06), rgba(184, 146, 74, 0.06));
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .live-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink-muted);
+    flex-shrink: 0;
+  }
+  .live-dot.online {
+    background: #2d9c5e;
+    box-shadow: 0 0 0 3px rgba(45, 156, 94, 0.15);
+    animation: pulse 2s infinite;
+  }
+  .live-dot.error { background: var(--crimson); }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(45, 156, 94, 0.15); }
+    50% { box-shadow: 0 0 0 6px rgba(45, 156, 94, 0.05); }
+  }
+  .live-meta { color: var(--ink-muted); font-size: 12px; }
+  .refresh-btn {
+    background: var(--emerald);
+    color: var(--paper);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .refresh-btn:hover { background: var(--emerald-light); }
+  .refresh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .refresh-btn .icon { display: inline-block; }
+  .refresh-btn.loading .icon { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .nisab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 520px) {
+    .nisab-grid { grid-template-columns: 1fr; }
+  }
+
+  .price-field {
+    background: var(--bg-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    padding: 14px 16px;
+    position: relative;
+  }
+  .price-field.live { background: var(--paper); border-color: var(--gold-soft); }
+  .price-field-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .price-field-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .live-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    background: rgba(184, 146, 74, 0.12);
+    padding: 2px 6px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .price-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .price-input {
+    flex: 1;
+    padding: 8px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    outline: none;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    width: 100%;
+  }
+  .price-input::-webkit-outer-spin-button,
+  .price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .price-input:focus { color: var(--emerald-deep); }
+  .price-currency-prefix {
+    font-size: 14px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .override-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .override-toggle input { margin: 0; cursor: pointer; accent-color: var(--emerald); }
+  .override-toggle span {
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .standard-selector {
+    display: flex;
+    gap: 8px;
+    background: var(--bg-warm);
+    padding: 4px;
+    border-radius: 4px;
+  }
+  .standard-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .standard-btn.active {
+    background: var(--emerald);
+    color: var(--paper);
+    box-shadow: 0 2px 8px -2px rgba(15, 76, 58, 0.3);
+  }
+  .standard-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  .field { margin-bottom: 18px; }
+  .field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .field-label { display: flex; flex-direction: column; flex: 1; }
+  .field-label-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .field-hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+
+  .input-wrap { position: relative; flex: 0 0 200px; }
+  .input-wrap .currency-symbol {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--ink-muted);
+    font-weight: 500;
+    pointer-events: none;
+  }
+  .amount-input {
+    width: 100%;
+    padding: 12px 14px 12px 44px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--bg-warm);
+    border: 1px solid transparent;
+    border-radius: 3px;
+    outline: none;
+    text-align: right;
+    transition: all 0.2s;
+  }
+  .amount-input:hover { background: #e5dac3; }
+  .amount-input:focus {
+    background: var(--paper);
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(15, 76, 58, 0.08);
+  }
+  .amount-input::placeholder { color: var(--ink-muted); opacity: 0.6; }
+
+  .subsection {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--border);
+  }
+  .subsection-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--emerald);
+    margin-bottom: 4px;
+  }
+  .subsection-description {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .results { position: sticky; top: 24px; }
+  .results-card {
+    background: linear-gradient(180deg, var(--emerald-deep) 0%, var(--emerald) 100%);
+    color: var(--paper);
+    border: none;
+    border-radius: 4px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 12px 40px -12px rgba(15, 76, 58, 0.35);
+  }
+  .results-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23d4b67c' stroke-width='0.5'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Cpath d='M30 15 L45 30 L30 45 L15 30 Z'/%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .results-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .results-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .zakat-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 54px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    position: relative;
+    word-break: break-word;
+  }
+  .zakat-amount .currency {
+    font-size: 24px;
+    color: var(--gold-soft);
+    margin-right: 6px;
+    font-weight: 400;
+  }
+  .zakat-amount.dim { color: var(--gold-soft); opacity: 0.7; }
+  .zakat-formula {
+    font-size: 13px;
+    color: var(--gold-soft);
+    font-style: italic;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .status-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .status-pill.above {
+    background: rgba(212, 182, 124, 0.2);
+    color: var(--gold-soft);
+    border: 1px solid rgba(212, 182, 124, 0.4);
+  }
+  .status-pill.below {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(251, 248, 241, 0.7);
+    border: 1px solid rgba(251, 248, 241, 0.2);
+  }
+  .breakdown {
+    border-top: 1px solid rgba(212, 182, 124, 0.2);
+    padding-top: 20px;
+    position: relative;
+  }
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    font-size: 14px;
+    gap: 12px;
+  }
+  .breakdown-row .label { color: rgba(251, 248, 241, 0.7); }
+  .breakdown-row .value {
+    color: var(--paper);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .breakdown-row.total {
+    border-top: 1px solid rgba(212, 182, 124, 0.2);
+    margin-top: 8px;
+    padding-top: 14px;
+  }
+  .breakdown-row.total .label { color: var(--gold-soft); font-weight: 600; }
+  .breakdown-row.total .value { color: var(--gold-soft); font-weight: 600; }
+
+  .notes {
+    margin-top: 32px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 24px 28px;
+    border-radius: 3px;
+  }
+  .notes h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--emerald-deep);
+    margin-bottom: 12px;
+  }
+  .notes ul { list-style: none; margin: 0; }
+  .notes li {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    padding: 6px 0 6px 22px;
+    position: relative;
+  }
+  .notes li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    color: var(--gold);
+    font-size: 10px;
+  }
+
+  footer {
+    margin-top: 56px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+  footer .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 16px;
+    color: var(--emerald);
+    margin-bottom: 8px;
+  }
+
+  .actions { display: flex; gap: 12px; margin-top: 20px; }
+  .btn {
+    flex: 1;
+    padding: 12px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    text-transform: uppercase;
+  }
+  .btn-primary { background: var(--gold); color: var(--emerald-deep); }
+  .btn-primary:hover { background: var(--gold-soft); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--gold-soft);
+    border: 1px solid rgba(212, 182, 124, 0.4);
+  }
+  .btn-secondary:hover { background: rgba(212, 182, 124, 0.1); }
+
+  @media print {
+    body { background: white; }
+    .pattern-bg, .actions, .topbar, footer, .live-banner, .refresh-btn, .override-toggle { display: none; }
+    .grid { grid-template-columns: 1fr; }
+    .card, .results-card { box-shadow: none; border: 1px solid #ccc; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card, .results-card { animation: fadeIn 0.6s ease-out backwards; }
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.15s; }
+  .card:nth-child(3) { animation-delay: 0.25s; }
+  .results-card { animation-delay: 0.1s; }
+</style>
+</head>
+<body>
+<div class="pattern-bg"></div>
+
+<!-- Top bar with prominent currency selector -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="topbar-brand">
+      <span class="arabic">حِسَابُ الزَّكَاة</span>
+      <span class="divider"></span>
+      <span class="name">Zakat Calculator</span>
+    </a>
+    <div class="topbar-actions">
+      <a href="donate.html" class="topbar-donate-btn">Donate</a>
+      <div class="currency-picker">
+      <label for="currency">Currency</label>
+      <select id="currency" class="currency-select">
+        <option value="USD">USD — US Dollar</option>
+        <option value="EUR">EUR — Euro</option>
+        <option value="GBP">GBP — British Pound</option>
+        <option value="AUD" selected>AUD — Australian Dollar</option>
+        <option value="CAD">CAD — Canadian Dollar</option>
+        <option value="NZD">NZD — New Zealand Dollar</option>
+        <option value="SGD">SGD — Singapore Dollar</option>
+        <option value="JPY">JPY — Japanese Yen</option>
+        <option value="CHF">CHF — Swiss Franc</option>
+        <option value="SAR">SAR — Saudi Riyal</option>
+        <option value="AED">AED — UAE Dirham</option>
+        <option value="QAR">QAR — Qatari Riyal</option>
+        <option value="KWD">KWD — Kuwaiti Dinar</option>
+        <option value="OMR">OMR — Omani Rial</option>
+        <option value="BHD">BHD — Bahraini Dinar</option>
+        <option value="JOD">JOD — Jordanian Dinar</option>
+        <option value="PKR">PKR — Pakistani Rupee</option>
+        <option value="INR">INR — Indian Rupee</option>
+        <option value="BDT">BDT — Bangladeshi Taka</option>
+        <option value="IDR">IDR — Indonesian Rupiah</option>
+        <option value="MYR">MYR — Malaysian Ringgit</option>
+        <option value="TRY">TRY — Turkish Lira</option>
+        <option value="EGP">EGP — Egyptian Pound</option>
+        <option value="MAD">MAD — Moroccan Dirham</option>
+        <option value="DZD">DZD — Algerian Dinar</option>
+        <option value="TND">TND — Tunisian Dinar</option>
+        <option value="NGN">NGN — Nigerian Naira</option>
+        <option value="ZAR">ZAR — South African Rand</option>
+        <option value="KES">KES — Kenyan Shilling</option>
+        <option value="CNY">CNY — Chinese Yuan</option>
+      </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <header class="intro">
+    <h1>Calculate Your <em>Zakat</em></h1>
+    <div class="ornament">
+      <span class="ornament-symbol">❖ ❖ ❖</span>
+    </div>
+    <p class="subtitle">A tool to calculate the annual Zakat (2.5%) due on your eligible wealth, in accordance with the principles of Islamic finance. Gold and silver prices fetched live; Zakat calculated as you type.</p>
+  </header>
+
+  <div class="grid">
+
+    <!-- LEFT: Inputs -->
+    <div>
+
+      <!-- Nisab Setup -->
+      <section class="card">
+        <div class="card-label">Step 01 — Nisab Threshold</div>
+        <h2 class="card-title">Live Gold &amp; Silver Prices</h2>
+        <p class="card-description">The Nisab is the minimum wealth a Muslim must possess before Zakat becomes obligatory. It is measured against the value of <strong>gold (87.48g)</strong> or <strong>silver (612.36g)</strong>.</p>
+
+        <div class="live-banner">
+          <div class="live-status">
+            <span class="live-dot" id="liveDot"></span>
+            <span id="liveStatus">Fetching live prices…</span>
+          </div>
+          <span class="live-meta" id="liveTimestamp"></span>
+          <button class="refresh-btn" id="refreshBtn" onclick="fetchLivePrices()">
+            <span class="icon">↻</span>
+            <span>Refresh</span>
+          </button>
+        </div>
+
+        <div class="nisab-grid">
+          <div class="price-field live" id="goldField">
+            <div class="price-field-header">
+              <span class="price-field-label">Gold price (per gram)</span>
+              <span class="live-tag">Live</span>
+            </div>
+            <div class="price-input-row">
+              <span class="price-currency-prefix" data-symbol>A$</span>
+              <input type="number" min="0" step="0.01" class="price-input" id="goldPrice" placeholder="0.00" readonly />
+            </div>
+            <label class="override-toggle">
+              <input type="checkbox" id="goldOverride" />
+              <span>Override manually</span>
+            </label>
+          </div>
+
+          <div class="price-field live" id="silverField">
+            <div class="price-field-header">
+              <span class="price-field-label">Silver price (per gram)</span>
+              <span class="live-tag">Live</span>
+            </div>
+            <div class="price-input-row">
+              <span class="price-currency-prefix" data-symbol>A$</span>
+              <input type="number" min="0" step="0.01" class="price-input" id="silverPrice" placeholder="0.00" readonly />
+            </div>
+            <label class="override-toggle">
+              <input type="checkbox" id="silverOverride" />
+              <span>Override manually</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-label-text" style="margin-bottom: 10px; margin-top: 6px;">Which Nisab standard?</div>
+        <div class="standard-selector">
+          <button type="button" class="standard-btn" data-standard="gold">Gold (87.48 g)</button>
+          <button type="button" class="standard-btn active" data-standard="silver">Silver (612.36 g)</button>
+        </div>
+        <p class="standard-note">Most contemporary scholars recommend the <strong>silver standard</strong> as it yields a lower threshold — more Muslims become eligible to give, benefitting more recipients. Some follow the gold standard. Choose based on your scholarly tradition.</p>
+      </section>
+
+      <!-- Assets -->
+      <section class="card">
+        <div class="card-label">Step 02 — Assets</div>
+        <h2 class="card-title">Zakatable Wealth</h2>
+        <p class="card-description">Enter the total value of each category that you have <strong>owned for one full lunar year (hawl)</strong>. Personal-use items (your home, car, clothing, furniture) are <strong>not</strong> zakatable.</p>
+
+        <div class="field">
+          <div class="field-row">
+            <div class="field-label">
+              <span class="field-label-text">Cash on hand &amp; in bank accounts</span>
+              <span class="field-hint">Savings, current accounts, foreign currency, digital wallets</span>
+            </div>
+            <div class="input-wrap">
+              <span class="currency-symbol" data-symbol>A$</span>
+              <input type="number" min="0" step="0.01" class="amount-input asset" id="cash" placeholder="0.00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <div class="field-label">
+              <span class="field-label-text">Gold (current market value)</span>
+              <span class="field-hint">Jewellery, coins, bars — at today's price</span>
+            </div>
+            <div class="input-wrap">
+              <span class="currency-symbol" data-symbol>A$</span>
+              <input type="number" min="0" step="0.01" class="amount-input asset" id="gold" placeholder="0.00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <div class="field-label">
+              <span class="field-label-text">Silver (current market value)</span>
+              <span class="field-hint">Jewellery, coins, bars, silverware</span>
+            </div>
+            <div class="input-wrap">
+              <span class="currency-symbol" data-symbol>A$</span>
+              <input type="number" min="0" step="0.01" class="amount-input asset" id="silver" placeholder="0.00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <div class="field-label">
+              <span class="field-label-text">Investments &amp; shares</span>
+              <span class="field-hint">Stocks, mutual funds, ETFs at current market value</span>
+            </div>
+            <div class="input-wrap">
+              <span class="currency-symbol" data-symbol>A$</span>
+              <input type="number" min="0" step="0.01" class="amount-input asset" id="investments" placeholder="0.00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <div class="field-label">
+              <span class="field-label-text">Business merchandise &amp; inventory</span>
+              <span class="field-hint">Stock-in-trade at current selling value</span>
+            </div>
+            <div class="input-wrap">
+              <span class="currency-symbol" data-symbol>A$</span>
+              <input type="number" min="0" step="0.01" class="amount-input asset" id="business" placeholder="0.00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <div class="field-label">
+              <span class="field-label-text">Receivables &amp; loans given out</span>
+              <span class="field-hint">Money owed to you that you reasonably expect to recover</span>
+            </div>
+            <div class="input-wrap">
+              <span class="currency-symbol" data-symbol>A$</span>
+              <input type="number" min="0" step="0.01" class="amount-input asset" id="receivables" placeholder="0.00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <div class="field-label">
+              <span class="field-label-text">Retirement &amp; pension funds</span>
+              <span class="field-hint">Accessible portion only — opinions vary; consult a scholar</span>
+            </div>
+            <div class="input-wrap">
+              <span class="currency-symbol" data-symbol>A$</span>
+              <input type="number" min="0" step="0.01" class="amount-input asset" id="retirement" placeholder="0.00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 0;">
+          <div class="field-row">
+            <div class="field-label">
+              <span class="field-label-text">Other liquid assets</span>
+              <span class="field-hint">Cryptocurrency, rental income held, etc.</span>
+            </div>
+            <div class="input-wrap">
+              <span class="currency-symbol" data-symbol>A$</span>
+              <input type="number" min="0" step="0.01" class="amount-input asset" id="other" placeholder="0.00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h3 class="subsection-title">Liabilities (Deductions)</h3>
+          <p class="subsection-description">Only short-term debts immediately due are deducted. Long-term debts like mortgages are generally <strong>not</strong> deducted in full — only the portion due this year.</p>
+
+          <div class="field">
+            <div class="field-row">
+              <div class="field-label">
+                <span class="field-label-text">Short-term debts due</span>
+                <span class="field-hint">Credit card balances, unpaid bills, taxes due</span>
+              </div>
+              <div class="input-wrap">
+                <span class="currency-symbol" data-symbol>A$</span>
+                <input type="number" min="0" step="0.01" class="amount-input liability" id="shortDebts" placeholder="0.00" />
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 0;">
+            <div class="field-row">
+              <div class="field-label">
+                <span class="field-label-text">Other liabilities</span>
+                <span class="field-hint">This year's portion of long-term debts, owed wages</span>
+              </div>
+              <div class="input-wrap">
+                <span class="currency-symbol" data-symbol>A$</span>
+                <input type="number" min="0" step="0.01" class="amount-input liability" id="otherLiabilities" placeholder="0.00" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="notes">
+        <h3>Important to know</h3>
+        <ul>
+          <li><strong>Hawl (one lunar year):</strong> Zakat is due on wealth that has remained in your possession for a full lunar year (354 days), having reached or exceeded the Nisab throughout.</li>
+          <li><strong>The rate is 2.5%</strong> (1/40) on net zakatable wealth — a fixed proportion established by the Sunnah of the Prophet ﷺ.</li>
+          <li><strong>Personal items are exempt:</strong> Your primary residence, personal vehicle, clothing, household furniture, and tools of trade are not subject to Zakat.</li>
+          <li><strong>Scholarly differences exist</strong> on whether to deduct mortgages, how to treat retirement accounts, and whether cryptocurrency is zakatable. Where doubt exists, consult a knowledgeable scholar.</li>
+          <li><strong>This is a tool, not a fatwa.</strong> The calculation reflects mainstream Sunni practice but cannot account for every individual circumstance.</li>
+          <li><strong>Eight categories of recipients</strong> are specified in Qur'an 9:60 — the poor, the needy, those employed to collect Zakat, those whose hearts are to be reconciled, slaves seeking freedom, those in debt, in the cause of Allah, and the wayfarer.</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- RIGHT: Results Panel -->
+    <div class="results">
+      <div class="results-card">
+        <div class="results-label">Your Zakat Due</div>
+        <div class="results-title">Annual Obligation</div>
+
+        <div class="zakat-amount" id="zakatAmount">
+          <span class="currency" data-symbol>A$</span><span id="zakatValue">0.00</span>
+        </div>
+        <div class="zakat-formula">2.5% of net zakatable wealth</div>
+
+        <div class="status-pill below" id="statusPill">Below Nisab — Zakat not yet due</div>
+
+        <div class="breakdown">
+          <div class="breakdown-row">
+            <span class="label">Total assets</span>
+            <span class="value"><span data-symbol>A$</span><span id="totalAssets">0.00</span></span>
+          </div>
+          <div class="breakdown-row">
+            <span class="label">Less: liabilities</span>
+            <span class="value">−<span data-symbol>A$</span><span id="totalLiabilities">0.00</span></span>
+          </div>
+          <div class="breakdown-row total">
+            <span class="label">Net zakatable wealth</span>
+            <span class="value"><span data-symbol>A$</span><span id="netWealth">0.00</span></span>
+          </div>
+          <div class="breakdown-row">
+            <span class="label">Nisab threshold</span>
+            <span class="value"><span data-symbol>A$</span><span id="nisabValue">0.00</span></span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" onclick="window.print()">Print Summary</button>
+          <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="arabic">وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ</div>
+    "And establish prayer and give Zakat." — Qur'an 2:43<br/>
+    This calculator is provided for guidance only. For complex situations, consult a qualified Islamic scholar.<br/>
+    Live metal prices via gold-api.com · Exchange rates via open.er-api.com
+  </footer>
+</div>
+
+<script>
+  // ============================================
+  // Currency symbols
+  // ============================================
+  const currencySymbols = {
+    USD: '$', EUR: '€', GBP: '£', AUD: 'A$', CAD: 'C$', NZD: 'NZ$',
+    SGD: 'S$', JPY: '¥', CHF: 'CHF', SAR: 'SR', AED: 'AED', QAR: 'QR',
+    KWD: 'KD', OMR: 'OR', BHD: 'BD', JOD: 'JD', PKR: '₨', INR: '₹',
+    BDT: '৳', IDR: 'Rp', MYR: 'RM', TRY: '₺', EGP: 'E£', MAD: 'DH',
+    DZD: 'DA', TND: 'DT', NGN: '₦', ZAR: 'R', KES: 'KSh', CNY: '¥'
+  };
+
+  // Constants
+  const NISAB_GOLD_GRAMS = 87.48;
+  const NISAB_SILVER_GRAMS = 612.36;
+  const ZAKAT_RATE = 0.025;
+  const TROY_OUNCE_IN_GRAMS = 31.1034768;
+
+  // State
+  let currentStandard = 'silver';
+  let currentCurrency = 'AUD';
+  let currentSymbol = 'A$';
+
+  // Market data (USD per troy ounce)
+  let goldPriceUsdOz = null;
+  let silverPriceUsdOz = null;
+  let exchangeRates = { USD: 1 };
+  let lastUpdated = null;
+
+  // ============================================
+  // Helpers
+  // ============================================
+  const noDecimalCurrencies = ['JPY', 'IDR'];
+
+  const fmt = (n) => {
+    if (!isFinite(n) || isNaN(n)) return '0.00';
+    const decimals = noDecimalCurrencies.includes(currentCurrency) ? 0 : 2;
+    return n.toLocaleString('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  };
+
+  const fmtPrice = (n) => {
+    if (!isFinite(n) || isNaN(n) || n === null) return '';
+    if (n > 0 && n < 1) return n.toFixed(4);
+    return n.toFixed(2);
+  };
+
+  function getNumericValue(id) {
+    const el = document.getElementById(id);
+    const v = parseFloat(el.value);
+    return isNaN(v) || v < 0 ? 0 : v;
+  }
+
+  function updateSymbol() {
+    document.querySelectorAll('[data-symbol]').forEach(el => {
+      el.textContent = currentSymbol;
+    });
+  }
+
+  // ============================================
+  // Live price fetching
+  // ============================================
+  async function fetchLivePrices() {
+    const btn = document.getElementById('refreshBtn');
+    const dot = document.getElementById('liveDot');
+    const status = document.getElementById('liveStatus');
+
+    btn.classList.add('loading');
+    btn.disabled = true;
+    dot.className = 'live-dot';
+    status.textContent = 'Fetching live prices…';
+
+    try {
+      // Gold price (USD per troy ounce) — gold-api.com is free & CORS-enabled
+      const [goldRes, silverRes, fxRes] = await Promise.all([
+        fetch('https://api.gold-api.com/price/XAU'),
+        fetch('https://api.gold-api.com/price/XAG'),
+        fetch('https://open.er-api.com/v6/latest/USD')
+      ]);
+
+      if (!goldRes.ok || !silverRes.ok || !fxRes.ok) {
+        throw new Error('One or more APIs returned an error');
+      }
+
+      const goldData = await goldRes.json();
+      const silverData = await silverRes.json();
+      const fxData = await fxRes.json();
+
+      goldPriceUsdOz = goldData.price;
+      silverPriceUsdOz = silverData.price;
+      exchangeRates = fxData.rates || { USD: 1 };
+      exchangeRates.USD = 1;
+      lastUpdated = new Date();
+
+      dot.className = 'live-dot online';
+      status.textContent = 'Live prices loaded';
+      updateTimestamp();
+      updatePriceDisplays();
+      calculate();
+    } catch (err) {
+      console.error('Live price fetch failed:', err);
+      dot.className = 'live-dot error';
+      status.textContent = 'Could not load live prices — enter manually below';
+
+      // Enable manual entry as fallback
+      document.getElementById('goldOverride').checked = true;
+      document.getElementById('silverOverride').checked = true;
+      applyOverrideState();
+      calculate();
+    } finally {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+    }
+  }
+
+  function updateTimestamp() {
+    if (!lastUpdated) return;
+    const opts = { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' };
+    document.getElementById('liveTimestamp').textContent =
+      'Updated ' + lastUpdated.toLocaleString(undefined, opts);
+  }
+
+  function updatePriceDisplays() {
+    const goldOverride = document.getElementById('goldOverride').checked;
+    const silverOverride = document.getElementById('silverOverride').checked;
+
+    const rate = exchangeRates[currentCurrency];
+    if (!rate) return; // currency unsupported by FX API
+
+    if (!goldOverride && goldPriceUsdOz) {
+      const goldPerGram = (goldPriceUsdOz / TROY_OUNCE_IN_GRAMS) * rate;
+      document.getElementById('goldPrice').value = fmtPrice(goldPerGram);
+    }
+
+    if (!silverOverride && silverPriceUsdOz) {
+      const silverPerGram = (silverPriceUsdOz / TROY_OUNCE_IN_GRAMS) * rate;
+      document.getElementById('silverPrice').value = fmtPrice(silverPerGram);
+    }
+  }
+
+  function applyOverrideState() {
+    const goldOverride = document.getElementById('goldOverride').checked;
+    const silverOverride = document.getElementById('silverOverride').checked;
+
+    const goldInput = document.getElementById('goldPrice');
+    const silverInput = document.getElementById('silverPrice');
+    const goldField = document.getElementById('goldField');
+    const silverField = document.getElementById('silverField');
+
+    goldInput.readOnly = !goldOverride;
+    silverInput.readOnly = !silverOverride;
+
+    goldField.classList.toggle('live', !goldOverride);
+    silverField.classList.toggle('live', !silverOverride);
+
+    goldField.querySelector('.live-tag').style.visibility = goldOverride ? 'hidden' : 'visible';
+    silverField.querySelector('.live-tag').style.visibility = silverOverride ? 'hidden' : 'visible';
+
+    updatePriceDisplays();
+  }
+
+  // ============================================
+  // Main calculation
+  // ============================================
+  function calculate() {
+    let totalAssets = 0;
+    document.querySelectorAll('.asset').forEach(el => {
+      totalAssets += getNumericValue(el.id);
+    });
+
+    let totalLiabilities = 0;
+    document.querySelectorAll('.liability').forEach(el => {
+      totalLiabilities += getNumericValue(el.id);
+    });
+
+    const netWealth = Math.max(0, totalAssets - totalLiabilities);
+
+    const goldPrice = getNumericValue('goldPrice');
+    const silverPrice = getNumericValue('silverPrice');
+    const nisab = currentStandard === 'gold'
+      ? goldPrice * NISAB_GOLD_GRAMS
+      : silverPrice * NISAB_SILVER_GRAMS;
+
+    const aboveNisab = netWealth >= nisab && nisab > 0;
+    const zakatDue = aboveNisab ? netWealth * ZAKAT_RATE : 0;
+
+    document.getElementById('totalAssets').textContent = fmt(totalAssets);
+    document.getElementById('totalLiabilities').textContent = fmt(totalLiabilities);
+    document.getElementById('netWealth').textContent = fmt(netWealth);
+    document.getElementById('nisabValue').textContent = fmt(nisab);
+    document.getElementById('zakatValue').textContent = fmt(zakatDue);
+
+    const pill = document.getElementById('statusPill');
+    const amount = document.getElementById('zakatAmount');
+    if (aboveNisab) {
+      pill.className = 'status-pill above';
+      pill.textContent = 'Above Nisab — Zakat is due';
+      amount.classList.remove('dim');
+    } else {
+      pill.className = 'status-pill below';
+      if (nisab === 0) {
+        pill.textContent = 'Awaiting price data';
+      } else {
+        const shortfall = nisab - netWealth;
+        pill.textContent = `Below Nisab by ${currentSymbol}${fmt(shortfall)}`;
+      }
+      amount.classList.add('dim');
+    }
+  }
+
+  // ============================================
+  // Events
+  // ============================================
+  document.getElementById('currency').addEventListener('change', (e) => {
+    currentCurrency = e.target.value;
+    currentSymbol = currencySymbols[currentCurrency] || currentCurrency + ' ';
+    updateSymbol();
+    updatePriceDisplays();
+    calculate();
+  });
+
+  document.querySelectorAll('.standard-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.standard-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentStandard = btn.dataset.standard;
+      calculate();
+    });
+  });
+
+  document.getElementById('goldOverride').addEventListener('change', applyOverrideState);
+  document.getElementById('silverOverride').addEventListener('change', applyOverrideState);
+
+  document.querySelectorAll('input[type="number"]').forEach(input => {
+    input.addEventListener('input', calculate);
+  });
+
+  function resetForm() {
+    document.querySelectorAll('.asset, .liability').forEach(el => el.value = '');
+    calculate();
+  }
+
+  // ============================================
+  // Initialize
+  // ============================================
+  updateSymbol();
+  calculate();
+  fetchLivePrices();
+</script>
+</body>
+</html>
