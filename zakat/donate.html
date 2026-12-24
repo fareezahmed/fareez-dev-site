@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script async src="https://analytics.fareez.dev/script.js" data-website-id="95d7e13f-5749-4edc-a724-df39b41f5246"></script>
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"e88234e8e3197d5692d6c254d5befb5"})});</script>
+<title>Donate — Zakat Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f6f1e6;
+    --bg-warm: #ede4d1;
+    --paper: #fbf8f1;
+    --ink: #1a2e29;
+    --ink-soft: #4a5d56;
+    --ink-muted: #8a9690;
+    --emerald: #0f4c3a;
+    --emerald-deep: #093024;
+    --gold: #b8924a;
+    --gold-soft: #d4b67c;
+    --crimson: #8b2c2c;
+    --border: #d8cdb5;
+    --shadow-soft: 0 1px 0 rgba(15, 76, 58, 0.03), 0 2px 8px -2px rgba(15, 76, 58, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(184, 146, 74, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(15, 76, 58, 0.05), transparent 60%);
+  }
+
+  .pattern-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%230f4c3a' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40 Z'/%3E%3Cpath d='M40 20 L60 40 L40 60 L20 40 Z'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .topbar {
+    background: var(--emerald-deep);
+    color: var(--paper);
+    padding: 16px 0;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+    z-index: 2;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .topbar-brand .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    color: var(--gold-soft);
+  }
+  .topbar-brand .divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(212, 182, 124, 0.3);
+  }
+  .topbar-brand .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .topbar-donate-btn,
+  .topbar-nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .topbar-donate-btn {
+    color: var(--emerald-deep);
+    background: var(--gold);
+    border: 1px solid var(--gold-soft);
+  }
+  .topbar-donate-btn.is-active {
+    background: transparent;
+    color: var(--gold-soft);
+    border: 1px solid rgba(212, 182, 124, 0.5);
+    pointer-events: none;
+  }
+  .topbar-nav-link {
+    color: var(--gold-soft);
+    background: transparent;
+    border: 1px solid rgba(212, 182, 124, 0.35);
+  }
+  .topbar-nav-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .screen-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--emerald-deep);
+    text-align: center;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .screen-subtitle {
+    font-size: 15px;
+    color: var(--ink-soft);
+    text-align: center;
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+
+  .donation-panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px 28px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .donation-panel-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .donation-panel-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--emerald-deep);
+    margin-bottom: 8px;
+  }
+  .donation-panel-desc {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .donation-amounts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 520px) {
+    .donation-amounts { grid-template-columns: repeat(2, 1fr); }
+    .screen-title { font-size: 32px; }
+    .container { padding: 32px 20px 60px; }
+    .topbar-inner { padding: 0 20px; }
+  }
+
+  .donate-amount {
+    padding: 14px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--bg-warm);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .donate-amount:hover {
+    border-color: var(--emerald);
+    background: var(--paper);
+  }
+  .donate-amount.selected {
+    background: var(--emerald);
+    color: var(--paper);
+    border-color: var(--emerald);
+    box-shadow: 0 2px 8px -2px rgba(15, 76, 58, 0.3);
+  }
+  .donate-amount.other {
+    font-style: italic;
+  }
+
+  .donation-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.55;
+  }
+  .donation-note strong { color: var(--ink-soft); font-weight: 600; }
+
+  .donation-disclaimer {
+    background: rgba(139, 44, 44, 0.05);
+    border: 1px solid rgba(139, 44, 44, 0.2);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .donation-disclaimer strong { color: var(--ink); }
+
+  .donation-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    text-transform: uppercase;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--emerald-deep);
+  }
+  .btn-primary:hover { background: var(--gold-soft); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover {
+    background: var(--bg-warm);
+    color: var(--ink);
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 40px 0 28px;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+  }
+  .ornament::before, .ornament::after {
+    content: '';
+    flex: 0 0 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+  }
+
+  .closing {
+    text-align: center;
+    padding: 8px 0 0;
+  }
+  .closing .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    color: var(--emerald);
+    margin-bottom: 10px;
+    direction: rtl;
+  }
+  .closing .english {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-muted);
+  }
+
+  footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .donation-panel { animation: fadeIn 0.5s ease-out; }
+</style>
+</head>
+<body>
+<div class="pattern-bg"></div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="topbar-brand">
+      <span class="arabic">حِسَابُ الزَّكَاة</span>
+      <span class="divider"></span>
+      <span class="name">Zakat Calculator</span>
+    </a>
+    <div class="topbar-actions">
+      <span class="topbar-donate-btn is-active">Donate</span>
+      <a href="index.html" class="topbar-nav-link">Calculator</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="step-label">Optional</div>
+  <h1 class="screen-title">May Allah accept your effort.</h1>
+  <p class="screen-subtitle">
+    This Zakat calculator is free, and will always be free. If you found it useful, a contribution helps cover the hosting and maintenance costs that keep this tool running for every Muslim who needs it after you.
+  </p>
+
+  <div class="donation-panel">
+    <div class="donation-panel-header">
+      <div class="donation-panel-title">Help keep the calculator free</div>
+      <div class="donation-panel-desc">Contributions go entirely to hosting and platform maintenance.</div>
+    </div>
+
+    <div class="donation-amounts">
+      <button type="button" class="donate-amount selected" data-link="https://buy.stripe.com/cNiaEXekMf6v1ZN3Hkg7e08">A$5</button>
+      <button type="button" class="donate-amount" data-link="https://buy.stripe.com/5kQ5kDgsUbUj33R6Twg7e0a">A$15</button>
+      <button type="button" class="donate-amount" data-link="https://buy.stripe.com/3cIaEXb8Agaz47V4Log7e0b">A$50</button>
+      <button type="button" class="donate-amount other" data-link="https://buy.stripe.com/eVq6oH5OgaQfawj1zcg7e0c">Other</button>
+    </div>
+
+    <p class="donation-note">
+      You will be redirected to <strong>buy.stripe.com</strong> to complete your contribution. Card details never touch this device or any server running this calculator.
+    </p>
+
+    <div class="donation-disclaimer">
+      <strong>Important:</strong> This project is <strong>not</strong> a registered charity, non-profit, or Deductible Gift Recipient (DGR). Contributions are <strong>not tax-deductible</strong>. They are voluntary support for keeping the platform online — nothing more.
+    </div>
+
+    <div class="donation-actions">
+      <button type="button" class="btn btn-primary" id="donateProceed">Contribute with Stripe</button>
+      <a href="index.html" class="btn btn-secondary">Continue without contributing</a>
+    </div>
+  </div>
+
+  <div class="ornament">◆ ◆ ◆</div>
+
+  <div class="closing">
+    <div class="arabic">جَزَاكَ اللَّهُ خَيْرًا</div>
+    <div class="english">May Allah reward you with goodness.</div>
+  </div>
+
+  <footer>
+    <a href="index.html" style="color: var(--emerald); text-decoration: none;">← Back to Zakat Calculator</a>
+  </footer>
+</div>
+
+<script>
+  let selectedLink = 'https://buy.stripe.com/cNiaEXekMf6v1ZN3Hkg7e08';
+
+  function openDonation(btn) {
+    document.querySelectorAll('.donate-amount').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedLink = btn.dataset.link;
+    window.open(selectedLink, '_blank', 'noopener,noreferrer');
+  }
+
+  document.querySelectorAll('.donate-amount').forEach(btn => {
+    btn.addEventListener('click', () => openDonation(btn));
+  });
+
+  document.getElementById('donateProceed').addEventListener('click', () => {
+    window.open(selectedLink, '_blank', 'noopener,noreferrer');
+  });
+</script>
+</body>
+</html>
